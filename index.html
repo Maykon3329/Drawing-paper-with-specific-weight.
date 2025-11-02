@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Folhas — mk.artes21</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Cabeçalho -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo-placeholder"> <img src="mk.png" alt="Logo mk.artes21" /
+    </div> 
+    <span class="logo-text">𝖒𝖐.𝖆𝖗𝖙</span>
+    </a>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Tipos de <span class="highlight">Folhas</span></h1>
+      <p class="hero-sub">Tipos variados de papéis e texturas para todas as suas criações artísticas.</p>
+    </div>
+  </section>
+
+  <!-- Produtos de Folhas -->
+  <section class="produtos section">
+    <div class="container">
+      <h2 class="section-title">Todos os tipos de Folhas</h2>
+      <div id="produtos-container" class="cards"></div>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="socials">
+        <a href="#" class="social-link">IG</a>
+        <a href="#" class="social-link">YT</a>
+        <a href="#" class="social-link">✉️</a>
+      </div>
+      <div class="copyright">
+        © 2025 mk.art21 — Todos os direitos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script para carregar os produtos -->
+  <script>
+    const produtos = [
+      { 
+        nome:"Papel Sulfite", 
+        descricao:"Folha comum para desenho e escrita.", 
+        imagem:"4.png", 
+        link:"https://s.shopee.com.br/AKSRO7fA8U" 
+      },
+      { 
+        nome:"Papel Canson Normal", 
+        descricao:"Ideal para desenhos a lápis e grafite.", 
+        imagem:"3.png", 
+        link:"https://s.shopee.com.br/5VNBd8Hv7X" 
+      },
+      { 
+        nome:"Papel Canson Aquarela", 
+        descricao:"Papel texturizado para pinturas em aquarela.", 
+        imagem:"1.png", 
+        link:"https://s.shopee.com.br/7pl6OELKZ1" 
+      },
+      { 
+        nome:"Sketchbook A4 Econômico", 
+        descricao:"Perfeito para rascunhos e estudos.", 
+        imagem:"2.png", 
+        link:"https://s.shopee.com.br/2g30GBDVqi" 
+      }
+    ];
+
+    const container = document.getElementById("produtos-container");
+    produtos.forEach(produto => {
+      const card = document.createElement("article");
+      card.className = "card produto-card";
+      card.innerHTML = `
+        <div class="img-placeholder">
+          <img src="${produto.imagem}" alt="${produto.nome}" />
+        </div>
+        <h3 class="produto-nome">${produto.nome}</h3>
+        <p class="produto-desc">${produto.descricao}</p>
+        <a href="${produto.link}" target="_blank" class="btn-outline">Ver Produto</a>
+      `;
+      container.appendChild(card);
+    });
+  </script>
+</body>
+</html>
